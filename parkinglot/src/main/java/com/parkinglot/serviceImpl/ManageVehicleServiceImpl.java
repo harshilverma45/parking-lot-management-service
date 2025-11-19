@@ -4,6 +4,7 @@ import com.parkinglot.entity.ParkingSpot;
 import com.parkinglot.entity.Ticket;
 import com.parkinglot.entity.Vehicle;
 import com.parkinglot.Enums.VehicleType;
+import com.parkinglot.exception.ParkingFullException;
 import com.parkinglot.repository.ParkingSpotRepository;
 import com.parkinglot.repository.VehicleRepository;
 import com.parkinglot.service.ManageTicketService;
@@ -45,16 +46,15 @@ public class ManageVehicleServiceImpl implements ManageVehicleService {
 
         ParkingSpot spot = parkingSpotRepository
                 .findFirstBySpotTypeAndEmptyTrueOrderByParkingSpotIdAsc(vt)
-                .orElseThrow(() -> new IllegalStateException("No parking available for " + vt));
+                .orElseThrow(() -> new ParkingFullException("No parking available for " + vt));
 
         boolean parked = spot.parkVehicle(existing);
         if (!parked) {
-            throw new IllegalStateException("Failed to park vehicle. Spot already taken.");
+            throw new ParkingFullException("Failed to park vehicle. Spot already taken.");
         }
 
         parkingSpotRepository.save(spot);
 
-        Ticket savedTicket = ticketService.generateTicketForVehicle(existing, spot);
-        return savedTicket;
+        return ticketService.generateTicketForVehicle(existing, spot);
     }
 }

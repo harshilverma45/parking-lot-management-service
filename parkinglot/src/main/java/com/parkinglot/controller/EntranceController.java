@@ -17,11 +17,8 @@ public class EntranceController {
     @PostMapping("/park")
     public ResponseEntity<?> park(@RequestBody Vehicle vehicle,
                                   @RequestParam(required = false, defaultValue = "1") Integer entranceGateNumber) {
-        try {
-            Ticket ticket = vehicleService.findSpaceAndBook(vehicle, entranceGateNumber);
-            return ResponseEntity.ok(ticket);
-        } catch (IllegalStateException ex) {
-            return ResponseEntity.status(409).body(ex.getMessage());
-        }
+        Ticket ticket = vehicleService.findSpaceAndBook(vehicle, entranceGateNumber);
+        return ResponseEntity.ok(ticket);
     }
+
 }

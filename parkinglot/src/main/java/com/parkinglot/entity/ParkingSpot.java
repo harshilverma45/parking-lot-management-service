@@ -30,7 +30,6 @@ public class ParkingSpot {
     public ParkingSpot(VehicleType spotType, Integer price) {
         this.spotType = spotType;
         this.price = price;
-        this.empty = true;
     }
 
 
